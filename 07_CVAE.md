@@ -1,35 +1,26 @@
+
 ---
 title: Conditional VAE
 ---
 
+The previous analysis employed a shared latent representation for A-site and B-site cations, despite their distinct physical and chemical roles in the perovskite structure. To account for these differences, we introduce a conditional variational autoencoder (cVAE), using the crystallographic site identity as a categorical conditioning variable.
 
-
-However, the previous analysis presented a significant limitation: it assumed a shared latent representation for both A-site and B-site cations, despite their inherently distinct physical and chemical roles. To address this issue, we now employ a conditional Variational Autoencoder (cVAE), where the cation type is incorporated as a known variable. By conditioning the latent space on this additional information, we aim to achieve a more accurate and physically meaningful representation of the system. 
-
-Condition 1: Set the conditiona as A and B site atoms of the material
+The conditioning labels are obtained by applying a two-component Gaussian mixture model (GMM) directly to the pixel intensities of image patches centered on atomic columns. In HAADF-STEM images of Sm-doped BiFeO$_3$, the A-site (Bi/Sm) and B-site (Fe) columns exhibit distinct contrast distributions owing to differences in their atomic numbers and local atomic environments. The resulting clusters are assigned to the two crystallographic sites, and their class labels are used as conditioning variables during cVAE training. This procedure requires neither elemental mapping nor predefined atomic templates and does not distinguish between individual Bi and Sm occupancies.
 
 :::{figure} #app:CVAE_manifold_1
 :name: CVAE_manifold_1
 :placeholder: ./figures/CVAE_manifolds_placeholder.png
-(a) The latent manifold generated from the CVAE demonstrates A and B site atoms reconstructed structure across the latent space. (b) The latent space distribution with KDE highlights clusters.
+(a) Reconstructed latent manifolds conditioned on A-site- and B-site-centered atomic environments. (b) Latent space distributions with KDE highlighting clusters.
 :::
 
-The two latent spaces shown are for A-type cations and B-type cations, modeled separately using the Conditional Variational Autoencoder (C-VAE). This approach allows us to study each cation type individually and see how they behave in the latent space.
+The conditional latent manifolds reveal distinct patterns of structural variability for the two crystallographic sites. The A-site manifold exhibits smooth variations across the latent space, whereas the B-site manifold displays a different organization of local atomic configurations. These differences are interpreted in the context of atomic-column contrast, lattice distortions, and polar displacements associated with the two cation sublattices.
 
-Manifold for A-type cations:
-
-1. This pattern suggests that the variations in the A-type cations are smooth and follow an organized structure, similar to their positions in the crystal lattice.
-
-Manifold for B-type cations:
-
-2. This pattern looks slightly different from the A-type manifold.
-The differences might come from physical changes in the B-type cations, like polarization shifts or small distortions in their positions.
-
+The presence of neighboring atomic columns in the reconstructed manifolds arises from the finite spatial extent of the extracted image patches. Conditioning identifies the crystallographic site of the central column but does not restrict the reconstruction to that column. Including neighboring columns is physically relevant because lattice distortions and polar displacements are defined through their relative positions. Their presence is therefore consistent with the reconstruction objective and does not inherently compromise the conditional representation. However, the latent variables describe site-centered atomic environments rather than the isolated properties of individual columns, and conditioning does not guarantee complete separation of contributions from the two sublattices.
 
 :::{figure} #app:CVAE_latent_1
 :name: CVAE_latent_1
 :placeholder: ./figures/CVAE_latent_placeholder.png
-Latent maps generated from the CVAE.
+Spatial maps of the latent variables obtained from the conditional VAE.
 :::
 
-We observe intriguing new behavior, particularly anomalous variations in $z_1$ at the "diffuse" domain walls. This raises questions about the underlying mechanisms. To further investigate, we propose introducing invariances into the analysis to gain deeper insights.
+The resulting latent maps exhibit anomalous variations in $z_1$ at the diffuse domain walls. To further investigate the structural origin of these variations, we subsequently incorporate translational and rotational invariances into the conditional VAE framework.
