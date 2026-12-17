@@ -30,7 +30,7 @@ $$
 and
 
 $$
-\phi = \operatorname{atan2}(d_y,d_x).
+\phi = \mathrm{atan2}(d_y,d_x).
 $$
 
 Spatial variations in these quantities provide information about local polar ordering, polarization orientations, and the spatial organization of ferroic domains and their boundaries. 
